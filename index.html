@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Converts Better — Master All-Links Directory</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-hover: #18233d;
+      --panel: #0f172a;
+      --border: #26334d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.13);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.13);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.14);
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+
+    .hero {
+      background: linear-gradient(135deg, #131c31 0%, #172546 100%);
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pill-brand {
+      display: inline-block; background: var(--blue); color: #fff; font-size: 11px;
+      font-weight: 800; padding: 3px 9px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    h1 { margin: 4px 0 0; font-size: 22px; font-weight: 800; }
+    .hero-sub { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .search-input {
+      flex: 1; min-width: 230px; background: var(--panel); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 10px 14px; font-size: 14px;
+    }
+    .search-input:focus { outline: none; border-color: var(--blue); }
+
+    .btn-add {
+      background: var(--green-bg); border: 1px solid rgba(34, 197, 94, 0.5); color: #4ade80;
+      border-radius: 10px; padding: 10px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-add:hover { background: rgba(34, 197, 94, 0.22); }
+
+    .tabs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .sec-block {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .sec-title { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .sec-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+      background: var(--blue-bg); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 840px) { .links-grid { grid-template-columns: 1fr; } }
+
+    .link-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
+      padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 8px; transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .link-card:hover { border-color: rgba(59, 130, 246, 0.65); background: #121c33; }
+    .link-card.blue { border-left: 4px solid var(--blue); }
+    .link-card.green { border-left: 4px solid var(--green); }
+    .link-card.amber { border-left: 4px solid var(--amber); }
+    .link-card.purple { border-left: 4px solid var(--purple); }
+    .link-card.cyan { border-left: 4px solid var(--cyan); }
+
+    .lc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .lc-title { font-size: 14px; font-weight: 800; color: #f8fafc; line-height: 1.3; }
+    .lc-tag {
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+      white-space: nowrap; text-transform: uppercase;
+    }
+    .tag-blue { background: var(--blue-bg); color: #93c5fd; }
+    .tag-green { background: var(--green-bg); color: #4ade80; }
+    .tag-amber { background: var(--amber-bg); color: #fbbf24; }
+    .tag-purple { background: var(--purple-bg); color: #d8b4fe; }
+    .tag-cyan { background: var(--cyan-bg); color: #67e8f9; }
+
+    .lc-desc { font-size: 12.5px; color: #cbd5e1; }
+    .lc-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.06);
+      flex-wrap: wrap;
+    }
+    .lc-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+      color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      max-width: 62%;
+    }
+    .lc-actions { display: flex; align-items: center; gap: 6px; }
+    .btn-open {
+      background: var(--blue); color: #fff; text-decoration: none; border-radius: 7px;
+      padding: 4px 10px; font-size: 11.5px; font-weight: 800;
+    }
+    .btn-open:hover { background: #2563eb; }
+    .btn-copy {
+      background: var(--card); border: 1px solid var(--border); color: #4ade80;
+      border-radius: 7px; padding: 4px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--green); background: var(--green-bg); }
+    .btn-del {
+      background: transparent; border: 1px solid rgba(239,68,68,0.4); color: #f87171;
+      border-radius: 7px; padding: 4px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .modal input, .modal select {
+      width: 100%; background: var(--panel); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 8px 11px; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="pill-brand">Bookmark This Page · Master Directory</span>
+          <h1>Converts Better — All Links in One Place</h1>
+          <p class="hero-sub" style="margin-top:4px;">Every team portal, daily Cockpit/production tool, client link, Google Doc, Google Drive folder, and training recording—with 1-click Open and Copy buttons.</p>
+        </div>
+        <a id="self-doc-btn" class="btn-open" style="padding:7px 12px;font-size:12px;" href="https://docs.google.com/document/d/1nBo654ghpFyP1FvjJJnhCnDc6IXNNNNlmOTQRsvqwJ4/edit" target="_blank">↗ Open Google Doc Copy</a>
+      </div>
+
+      <div class="search-row">
+        <input id="search" class="search-input" type="text" placeholder="Search any link instantly (e.g. Cockpit, SOP, Academy, Scripts, tracker, intake, client portal, /2, Google Doc, Drive, Spencer, Diamond, Engine)..." oninput="render()" />
+        <button class="btn-add" onclick="openModal()">+ Save Custom Link</button>
+      </div>
+
+      <div class="tabs-row">
+        <div id="tabs" class="tabs"></div>
+        <span id="count-lbl" style="font-size:12px;color:var(--muted);font-weight:700;"></span>
+      </div>
+    </div>
+
+    <div id="sections" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </div>
+
+  <!-- Add Custom Link Modal -->
+  <div id="modal-bg" class="modal-bg">
+    <div class="modal">
+      <strong style="font-size:15px;">Save a New Link to Your Hub</strong>
+      <select id="m-cat">
+        <option value="Team Portals & SOPs">Team Portals &amp; SOPs</option>
+        <option value="Production Tools">Production Tools</option>
+        <option value="Client Links">Client Links</option>
+        <option value="Google Docs">Google Docs</option>
+        <option value="Drive & Backups">Drive &amp; Backups</option>
+        <option value="Training Videos">Training Videos</option>
+      </select>
+      <input id="m-title" type="text" placeholder="Link Title (e.g. New Training Loom)..." />
+      <input id="m-url" type="text" placeholder="Full URL (https://...)..." />
+      <input id="m-desc" type="text" placeholder="Short description (optional)..." />
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button class="tab-btn" onclick="closeModal()">Cancel</button>
+        <button class="tab-btn active" onclick="saveCustom()">Save Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GROUPS = [
+      {
+        cat: "Team Portals & SOPs",
+        title: "1. Team Portals, Knowledge Base & SOP Hubs (Zero-Login)",
+        badge: "Core Team Hubs",
+        color: "blue",
+        tagClass: "tag-blue",
+        items: [
+          { title: "Company-Wide Knowledge Base (Main Hub)", tag: "Hub", desc: "Plain-English handbook of what we sell, who does what, clocks, billing & Golden Rules.", url: "https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/?v=15" },
+          { title: "Daily Tick-Box SOPs Portal (SOP 1 – SOP 4)", tag: "SOPs", desc: "Interactive per-client tick-box checklists from Pre-Call #1 through Day-30 Support Handoff.", url: "https://jimmyconvertsbetter.github.io/cb-onboarder-sops-8a4f2c/?v=2" },
+          { title: "Visual Call #1 Screenshot SOP", tag: "Screenshots", desc: "6-step visual Call #1 walkthrough with Cockpit UI screenshots (1-Click GBP Request & Move Meet).", url: "https://onboarding.convertsbetterhq.com/sop" },
+          { title: "Academy — On-boarder Training Portal", tag: "Training", desc: "Role Overview Cover Page + Stage 1 to Stage 5 certification checklist & Manager Stats.", url: "https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/?v=21" },
+          { title: "Scripts — Common Objections & Exact Answers (30)", tag: "Playbook", desc: "30 searchable word-for-word call answers for phones, 800 lines, EINs, prices, widgets & reviews.", url: "https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=9" },
+          { title: "6-Step Onboarding Process & 30-Day Dashboard Map", tag: "Process", desc: "Visual Step 1 -> Step 6 client journey map, two 30-day clocks & Call #1 collection layout.", url: "https://jimmyconvertsbetter.github.io/cb-journey-map-9f3a7c/?v=6" },
+          { title: "Website Showcase (Finished Week-1 Client Sites)", tag: "Showcase", desc: "Interactive 12-page sample websites (Spencer Auto, Leisure Lawn, Bright Day) with explainer pins.", url: "https://showcase.convertsbetterhq.com/" },
+          { title: "Cockpit Additions Spec (For Edward & Fatih)", tag: "Tech Spec", desc: "11 documented Onboarding Cockpit enhancements and operational notes for tech.", url: "https://jimmyconvertsbetter.github.io/cb-cockpit-spec-3a9d4f/?v=4" }
+        ]
+      },
+      {
+        cat: "Production Tools",
+        title: "2. Live Production Platforms, Cockpit & Internal Dashboards",
+        badge: "Daily Operations",
+        color: "amber",
+        tagClass: "tag-amber",
+        items: [
+          { title: "Upcoming Onboarding Calls Hub (Main Cockpit Entry)", tag: "Cockpit", desc: "Click client rows on Upcoming / Waiting on Client / ONYX Pipeline, Join Meet & Upload Call.", url: "https://onboarding.convertsbetterhq.com/" },
+          { title: "Sales Pipeline & On-boarder Assignment Tracker", tag: "Pipeline", desc: "Live incoming sales deals tracker and On-boarder assignment view.", url: "https://onboarding.convertsbetterhq.com/tracker" },
+          { title: "Onboarding Cockpit (Direct Live Server)", tag: "Cockpit", desc: "Direct live Onboarding Cockpit server view.", url: "https://onboarding.179.197.93.17.sslip.io/" },
+          { title: "Onboarding Cockpit (Sample Client #18 Practice View)", tag: "Practice", desc: "Safe sample client view used in Academy Stage 2 Cockpit training.", url: "https://onboarding.179.197.93.17.sslip.io/?client=client-18" },
+          { title: "Live 15-Question Client Intake Form (Example Link)", tag: "Intake Form", desc: "Logged production 3-section, 15-question ConvertsBetter New Client Intake Form.", url: "https://onboarding.convertsbetterhq.com/intake/61MxLWlA93EBz0e5TUFFumqT" },
+          { title: "Diamond (Calendar & Client SMS/Email Threads)", tag: "Comms", desc: "Sales & On-boarder calendar plus warm client SMS and email threads.", url: "https://diamond.convertsbetterhq.com/" },
+          { title: "Engine (Billing, Contracts, A2P, Hosting & Leads)", tag: "Backend", desc: "Core client spine: contracts, cards, A2P texting status, live leads & [CB-SYNC] notes.", url: "https://engine.convertsbetter.com/" },
+          { title: "Desk (Customer Support Inbox)", tag: "Support", desc: "Hailie's Customer Support inbox for post-launch and Day 30+ client care.", url: "https://desk.convertsbetter.com/inbox" },
+          { title: "Staff Support Portal (Alternate Desk URL)", tag: "Support", desc: "Staff portal entry for support & account management.", url: "https://staff.convertsbetterhq.com/" },
+          { title: "ConvertsBetter HQ (Leadership Command Deck)", tag: "Leadership", desc: "Live cash/MRR gauges, Global Command Globe & urgent fires triage deck.", url: "https://convertsbetterhq.com/" },
+          { title: "Vault (Commissions & 30-Day Holdbacks)", tag: "Finance", desc: "Sales/team commission ledger and 30-day holdback tracker.", url: "https://vault.convertsbetterhq.com/" },
+          { title: "PRISM (3D Funnel & Capacity Simulator)", tag: "Simulator", desc: "3D capacity simulator modeling traffic -> closers -> onboarding capacity.", url: "https://prism.179.197.93.17.sslip.io/" },
+          { title: "Slash Billing Intake (Sales Deposit & Contract UI)", tag: "Sales Close", desc: "Used by Closers for refundable card deposit + auto-drafted 1-page agreement.", url: "https://app.convertsbetter.com/slash/companies" },
+          { title: "Live ONYX Architecture Flowchart", tag: "Architecture", desc: "End-to-end interactive ONYX technical & delivery flowchart.", url: "https://onyx.convertsbetterhq.com/onyx-flowchart/cb-onyx-live-8d2f41a9" },
+          { title: "Live 7-Seat Company Team Roadmap", tag: "7-Seat Relay", desc: "Interactive company relay from Seat 1 (Closers) through Seat 7 (Customer Support).", url: "https://onyx.convertsbetterhq.com/client-roadmap/cb-team-roadmap-7a3c91e4" },
+          { title: "Sales Pipeline Reference Mock (Prototype)", tag: "Mock", desc: "Original interactive 4-stage pipeline allocation reference mock.", url: "https://jimmyconvertsbetter.github.io/cb-pipeline-allocation-6b1f8d/?v=2" }
+        ]
+      },
+      {
+        cat: "Client Links",
+        title: "3. Client-Facing Links & Agency Email (Safe to Send to Clients)",
+        badge: "Shareable With Clients",
+        color: "green",
+        tagClass: "tag-green",
+        items: [
+          { title: "Client Login Portal (Primary Client Dashboard)", tag: "Client Portal", desc: "Where clients chat with our team (#1 priority!), upload IRS EIN letters, click 1-Button Domain Connect & tap Request Review.", url: "https://clients.convertsbetter.com" },
+          { title: "Client Portal (Alternate Short Domain)", tag: "Client Portal", desc: "Alternate client sign-in URL leading to the Client Portal.", url: "https://convertsbettercalls.com" },
+          { title: "Call #2 Direct Booking / Reschedule Link", tag: "Call #2 Link", desc: "Self-serve Website Presentation booking/reschedule page (updates slot cleanly without double-booking).", url: "https://convertsbettermeet.com/2" },
+          { title: "Call #1 Booking / Reschedule Link", tag: "Call #1 Link", desc: "Onboarding Kickoff Call #1 booking and reschedule link.", url: "https://convertsbettermeet.com/onboarding" },
+          { title: "Agency Google Access, IRS Letter & Billing Email", tag: "Copy Email", desc: "Manual GBP/GSC backup invite email, direct IRS letter fallback email & formal billing/cancellation contact.", url: "welcome@convertsbetter.com", isEmail: true },
+          { title: "Converts Better Main Website", tag: "Public Site", desc: "Official public company website.", url: "https://convertsbetter.com" }
+        ]
+      },
+      {
+        cat: "Google Docs",
+        title: "4. Master Google Docs (Owned by jimmy@convertsbetter.com)",
+        badge: "Google Workspace Docs",
+        color: "purple",
+        tagClass: "tag-purple",
+        items: [
+          { title: "Company-Wide Knowledge Base (Google Doc)", tag: "Google Doc", desc: "Synced Google Doc copy of the Company-Wide Knowledge Base.", url: "https://docs.google.com/document/d/1Hc4dcuTLdA9xv7blbUQjeK8jhlPSZqWHO2wUC_KqARk/edit" },
+          { title: "SOP 1 — Pre-Call Check & Running Call #1 (Google Doc)", tag: "SOP 1 Doc", desc: "Synced Google Doc checklist for Pre-Call Check & 20–30m Onboarding Call #1.", url: "https://docs.google.com/document/d/1jsLS2dOj_dnvt3PGkLFB5tmscq91AuHnaQ4tLjolYQ4/edit" },
+          { title: "SOP 2 — Days 1–5 Chasing IRS Letters & Call #2 Prep (Google Doc)", tag: "SOP 2 Doc", desc: "Synced Google Doc checklist for Days 1–5 build window, IRS EIN & 60s video chasing.", url: "https://docs.google.com/document/d/1cEplM2a5F73fc0Zl-t2sbCtUBbR4Eqev8Avg5l_ucFY/edit" },
+          { title: "SOP 3 — Running Call #2 & Go-Live Switch (Google Doc)", tag: "SOP 3 Doc", desc: "Synced Google Doc checklist for Website Presentation, 1-round edit cap & Go-Live DNS.", url: "https://docs.google.com/document/d/1ejKXRK4nRksQO51oCJz3NFZkI623G0KTckzuo7mLP5U/edit" },
+          { title: "SOP 4 — Days 10–30 Active Care & Day-30 Handoff (Google Doc)", tag: "SOP 4 Doc", desc: "Synced Google Doc checklist for Weeks 2–4 Portal Chat care, reviews/leads & Support handoff.", url: "https://docs.google.com/document/d/1sGbjNA-4PAvuPmoIMm6z1hQAgKLyYwBuVDd64JQj-EY/edit" },
+          { title: "Academy — On-boarder Training Process (Google Doc)", tag: "Google Doc", desc: "Synced Google Doc copy of the Cover Page + 5-Stage On-boarder Training Plan.", url: "https://docs.google.com/document/d/18z-345-m-I_gJCWmiZtLdY3S5JnJHP0B_QZU2KRv5Do/edit" },
+          { title: "Scripts — Common Objections & Exact Answers (Google Doc)", tag: "Google Doc", desc: "Synced Google Doc copy of all 30 word-for-word client scripts.", url: "https://docs.google.com/document/d/1_5gq2XTX1epDKeQrQJf8wiFQP9vEPbdDX5Pskj9bLso/edit" },
+          { title: "6-Step Onboarding Process & 30-Day Dashboard (Google Doc)", tag: "Google Doc", desc: "Synced Google Doc copy of the 6-Step Visual Roadmap.", url: "https://docs.google.com/document/d/1Ux4qSbA9lKBwPXLlJEYVq7_wTst1Yh1CBHwX7fdOPy0/edit" },
+          { title: "Sales Pipeline & On-boarder Assignment (Google Doc)", tag: "Google Doc", desc: "Synced Google Doc copy of the Sales Pipeline specification.", url: "https://docs.google.com/document/d/1i-Mp5dqxkgh_OApv1fZVtZN_IoSXM7ljvGSF_6CzAbA/edit" },
+          { title: "Cockpit Additions Spec for Edward & Fatih (Google Doc)", tag: "Google Doc", desc: "Synced Google Doc copy of the 11 Cockpit Upgrade Additions.", url: "https://docs.google.com/document/d/1qor07eyjI3Mb9k7U2ntvMIMSE80SB2P8Do-SCqOlRC4/edit" },
+          { title: "All-Links Master Directory (Google Doc)", tag: "Google Doc", desc: "Synced Google Doc copy of this complete Master Links page.", url: "https://docs.google.com/document/d/1nBo654ghpFyP1FvjJJnhCnDc6IXNNNNlmOTQRsvqwJ4/edit" }
+        ]
+      },
+      {
+        cat: "Drive & Backups",
+        title: "5. Google Drive Folders & Private GitHub Backup (jimmy@convertsbetter.com)",
+        badge: "Cloud Storage & Backups",
+        color: "cyan",
+        tagClass: "tag-cyan",
+        items: [
+          { title: "Root Drive Folder — Jimmy Ops & Staff Knowledge Base", tag: "Drive Root", desc: "Top-level Google Drive folder containing all Staff SOPs and Daily Backups.", url: "https://drive.google.com/drive/folders/1JuqCvJLmK8f6AhcQqR8PR8NFfFl5FlfC" },
+          { title: "01 - Staff SOPs (Parent Folder)", tag: "Drive Folder", desc: "Parent folder for On-boarders SOPs, General Team SOPs & Pullers SOPs.", url: "https://drive.google.com/drive/folders/1FA-zIz_DpfvOmDwuB2o6pygVQ0CAbpc8" },
+          { title: "On-boarders SOPs Subfolder", tag: "Drive Folder", desc: "Holds SOPs 1–4, Academy, Scripts, Process Map & Training Call Recordings.", url: "https://drive.google.com/drive/folders/1SXCVKEPg4ZgIxPM70DRlEnu-BnhEi1e_" },
+          { title: "General Team SOPs Subfolder", tag: "Drive Folder", desc: "Holds Company-Wide Knowledge Base & All-Links Master Directory Docs.", url: "https://drive.google.com/drive/folders/1nrK_Po8LKdIEBjy2l76sEt6X8c4IGsvl" },
+          { title: "Training Call Recordings Folder", tag: "Drive Videos", desc: "Google Drive folder of approved real client training call recordings.", url: "https://drive.google.com/drive/folders/1phMAM-57A7w8mBTJRhUMSEMvCINqfFhx" },
+          { title: "02 - Daily Project Backups Folder", tag: "Daily Backups", desc: "Automated daily .zip snapshots of Jimmy's Owner Brain & Knowledge Base.", url: "https://drive.google.com/drive/folders/1MaxKo_IRs5jxjhZUpOBjO5Wo9cbvsTCc" },
+          { title: "Private GitHub Backup Repo (convertsbetter-ops-kb)", tag: "GitHub Private", desc: "Private GitHub repository under jimmyconvertsbetter storing full Owner Brain & Markdown history.", url: "https://github.com/jimmyconvertsbetter/convertsbetter-ops-kb" }
+        ]
+      },
+      {
+        cat: "Training Videos",
+        title: "6. Training Call Recordings, Fathoms & Looms",
+        badge: "Calls & Walkthroughs",
+        color: "blue",
+        tagClass: "tag-blue",
+        items: [
+          { title: "Ray Drury Onboarding Call #1 (Upper Cervical Spine Center)", tag: "Fathom Call", desc: "33m Onboarding Call #1 used in Academy Stage 3 real call study.", url: "https://fathom.video/share/1zd9YcjnzuezD9oiseNsZs3tuuxP4fJX" },
+          { title: "Bright Day Orthodontics Onboarding Call #1", tag: "Fathom Call", desc: "52m 2-location Onboarding Call #1 used in Academy Stage 3.", url: "https://fathom.video/share/-Dxz2AXprbrbw-74FJo1Ks27_gR8aPwz" },
+          { title: "Dr. Brian Fisk 'Disaster Call' Study", tag: "Drive Video", desc: "56m low-tech onboarding call case study in Academy Stage 3.", url: "https://drive.google.com/file/d/1CSuIhjjyv7HkTMn9lys0_nfCfQLzUI-T/view" },
+          { title: "Spencer Auto Onboarding Call #1 ($1.6M Shop)", tag: "Drive Video", desc: "58m skeptical shop owner Call #1 demonstrating why call pacing matters.", url: "https://drive.google.com/file/d/1LUsqHtkVCVAOPj03Zxl2PqdAFgwjeQN-/view" },
+          { title: "Ray Drury Sales Call — Part 1", tag: "Drive Video", desc: "56m Sales pitch call showing exact promises clients hear before onboarding.", url: "https://drive.google.com/file/d/13DO128zkZ6F6V2XejnoFQg8CrXaIjs8B/view" },
+          { title: "Ray Drury Sales Call — Part 2 (Close & Deposit)", tag: "Drive Video", desc: "34m Sales close, card deposit & Call #1 booking.", url: "https://drive.google.com/file/d/1Li_WXya0wVamRndeoWaPUNMHJNGkOZXd/view" },
+          { title: "Example Outbound Sales Pitch Audit Loom (Edward)", tag: "Loom", desc: "16m example SearchGeeks outbound SEO audit Loom.", url: "https://www.loom.com/share/467a8d79d6e64b5d8f161ce53be5e1d0" },
+          { title: "Onboarding Flow Briefing for Jimmy (Edward)", tag: "Loom", desc: "3m 37s Day-0 Cockpit & Onboarding pod briefing Loom.", url: "https://www.loom.com/share/c0d157d515b74eb792fca0fc7a494b6c" },
+          { title: "Diamond System Updates Walkthrough (Jack)", tag: "Loom", desc: "6m 40s Diamond system walkthrough Loom.", url: "https://www.loom.com/share/e5caafa6d6294cb0b70cefe386e0bfe2" },
+          { title: "Dec 5 Leadership Flowchart Walkthrough Meeting", tag: "Fathom", desc: "93m leadership architecture & onboarding rules walkthrough.", url: "https://fathom.video/share/qAWdg72WpGJ_To9cvjaYNpCzZfSsMi8z" }
+        ]
+      }
+    ];
+
+    const STORE_KEY = "cb_all_links_custom_v1";
+    let customLinks = [];
+    try { customLinks = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch (e) {}
+    let activeTab = "All";
+
+    function setTab(t) { activeTab = t; render(); }
+    function openModal() { document.getElementById("modal-bg").classList.add("open"); }
+    function closeModal() { document.getElementById("modal-bg").classList.remove("open"); }
+
+    function saveCustom() {
+      const cat = document.getElementById("m-cat").value;
+      const title = document.getElementById("m-title").value.trim();
+      const url = document.getElementById("m-url").value.trim();
+      const desc = document.getElementById("m-desc").value.trim() || "Saved custom bookmark";
+      if (!title || !url) return;
+      customLinks.unshift({ id: "cl-" + Date.now(), cat, title, url, desc, tag: "Saved", isCustom: true, isEmail: !url.startsWith("http") && url.includes("@") });
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(customLinks)); } catch (e) {}
+      document.getElementById("m-title").value = "";
+      document.getElementById("m-url").value = "";
+      document.getElementById("m-desc").value = "";
+      closeModal();
+      render();
+    }
+
+    function deleteCustom(id) {
+      customLinks = customLinks.filter(x => x.id !== id);
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(customLinks)); } catch (e) {}
+      render();
+    }
+
+    function copyVal(val, btn) {
+      navigator.clipboard.writeText(val);
+      const old = btn.textContent;
+      btn.textContent = "Copied ✓";
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    }
+
+    function render() {
+      const q = (document.getElementById("search").value || "").toLowerCase().trim();
+      const cats = ["All", ...GROUPS.map(g => g.cat)];
+
+      document.getElementById("tabs").innerHTML = cats.map(c => `
+        <button class="tab-btn ${activeTab === c ? "active" : ""}" onclick="setTab('${c}')">${c}</button>
+      `).join("");
+
+      let totalShown = 0;
+      let totalAll = customLinks.length + GROUPS.reduce((a, g) => a + g.items.length, 0);
+
+      const html = GROUPS.filter(g => activeTab === "All" || g.cat === activeTab).map(g => {
+        const merged = [
+          ...customLinks.filter(x => x.cat === g.cat),
+          ...g.items
+        ].filter(it => {
+          if (it.url.includes("PLACEHOLDER")) return false;
+          if (!q) return true;
+          return (g.title + " " + it.title + " " + it.tag + " " + it.desc + " " + it.url).toLowerCase().includes(q);
+        });
+
+        if (merged.length === 0) return "";
+        totalShown += merged.length;
+
+        return `
+          <div class="sec-block">
+            <div class="sec-head">
+              <h2 class="sec-title">${g.title}</h2>
+              <span class="sec-badge">${merged.length} Links · ${g.badge}</span>
+            </div>
+            <div class="links-grid">
+              ${merged.map(it => {
+                const safeUrl = it.url.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                const openHref = it.isEmail ? `mailto:${it.url}` : it.url;
+                return `
+                  <div class="link-card ${g.color}">
+                    <div>
+                      <div class="lc-top">
+                        <div class="lc-title">${it.title}</div>
+                        <span class="lc-tag ${g.tagClass}">${it.tag}</span>
+                      </div>
+                      <div class="lc-desc" style="margin-top:4px;">${it.desc}</div>
+                    </div>
+                    <div class="lc-foot">
+                      <span class="lc-url" title="${it.url}">${it.url}</span>
+                      <div class="lc-actions">
+                        <button class="btn-copy" onclick="copyVal('${safeUrl}', this)">Copy</button>
+                        ${!it.isEmail ? `<a class="btn-open" href="${openHref}" target="_blank">Open ↗</a>` : ""}
+                        ${it.isCustom ? `<button class="btn-del" onclick="deleteCustom('${it.id}')">✕</button>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("count-lbl").textContent = `${totalShown} of ${totalAll} Links Shown`;
+      document.getElementById("sections").innerHTML = html || `
+        <div class="sec-block" style="color:var(--muted);">No matching link found for "${q}" — click <strong>+ Save Custom Link</strong> above to add one!</div>
+      `;
+
+      const selfBtn = document.getElementById("self-doc-btn");
+      if (selfBtn && selfBtn.href.includes("PLACEHOLDER")) selfBtn.style.display = "none";
+    }
+
+    render();
+  </script>
+</body>
+</html>
