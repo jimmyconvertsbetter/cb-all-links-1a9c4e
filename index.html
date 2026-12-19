@@ -214,10 +214,10 @@
         color: "blue",
         tagClass: "tag-blue",
         items: [
-          { title: "Company-Wide Knowledge Base (Main Hub)", tag: "Hub", desc: "Plain-English handbook of what we sell, who does what, clocks, billing & Golden Rules.", url: "https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/?v=16" },
-          { title: "Daily Tick-Box SOPs Portal (SOP 1 – SOP 4)", tag: "SOPs", desc: "Interactive per-client tick-box checklists from Pre-Call #1 through Day-30 Support Handoff.", url: "https://jimmyconvertsbetter.github.io/cb-onboarder-sops-8a4f2c/?v=3" },
+          { title: "Company-Wide Knowledge Base (Main Hub)", tag: "Hub", desc: "Plain-English handbook of what we sell, who does what, clocks, billing & Golden Rules.", url: "https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/?v=17" },
+          { title: "Daily Tick-Box SOPs Portal (SOP 1 – SOP 4)", tag: "SOPs", desc: "Interactive per-client tick-box checklists from Pre-Call #1 through Day-30 Support Handoff.", url: "https://jimmyconvertsbetter.github.io/cb-onboarder-sops-8a4f2c/?v=4" },
           { title: "Visual Call #1 Screenshot SOP", tag: "Screenshots", desc: "6-step visual Call #1 walkthrough with Cockpit UI screenshots (1-Click GBP Request & Move Meet).", url: "https://onboarding.convertsbetterhq.com/sop" },
-          { title: "Academy — On-boarder Training Portal", tag: "Training", desc: "Role Overview Cover Page + Stage 1 to Stage 5 certification checklist & Manager Stats.", url: "https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/?v=22" },
+          { title: "Academy — On-boarder Training Portal", tag: "Training", desc: "Role Overview Cover Page + Stage 1 to Stage 5 certification checklist & Manager Stats.", url: "https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/?v=23" },
           { title: "Scripts — Common Objections & Exact Answers (30)", tag: "Playbook", desc: "30 searchable word-for-word call answers for phones, 800 lines, EINs, prices, widgets & reviews.", url: "https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=9" },
           { title: "6-Step Onboarding Process & 30-Day Dashboard Map", tag: "Process", desc: "Visual Step 1 -> Step 6 client journey map, two 30-day clocks & Call #1 collection layout.", url: "https://jimmyconvertsbetter.github.io/cb-journey-map-9f3a7c/?v=6" },
           { title: "Website Showcase (Finished Week-1 Client Sites)", tag: "Showcase", desc: "Interactive 12-page sample websites (Spencer Auto, Leisure Lawn, Bright Day) with explainer pins.", url: "https://showcase.convertsbetterhq.com/" },
@@ -231,9 +231,10 @@
         color: "amber",
         tagClass: "tag-amber",
         items: [
-          { title: "Onboarding Cockpit & Upcoming Calls Hub", tag: "Cockpit", desc: "Main Onboarding Cockpit entry: Upcoming / Waiting on Client / ONYX Pipeline, Join Meet & Upload Call.", url: "https://onboarding.convertsbetterhq.com/" },
+          { title: "Upcoming Onboarding Calls Hub", tag: "Calls Hub", desc: "Click client rows on Upcoming / Waiting on Client / ONYX Pipeline, Join Meet & Upload Call.", url: "https://onboarding.convertsbetterhq.com/" },
           { title: "Sales Pipeline & On-boarder Assignment Tracker", tag: "Pipeline", desc: "Live incoming sales deals tracker and On-boarder assignment view.", url: "https://onboarding.convertsbetterhq.com/tracker" },
-          { title: "Onboarding Cockpit (Sample Client #18 Practice View)", tag: "Practice", desc: "Safe sample client view used in Academy Stage 2 Cockpit training.", url: "https://onboarding.convertsbetterhq.com/?client=client-18" },
+          { title: "Onboarding Cockpit (Direct Live Server)", tag: "TBC", desc: "Onboarding Cockpit URL — To Be Confirmed.", url: "TBC", isTbc: true },
+          { title: "Onboarding Cockpit (Sample Client #18 Practice View)", tag: "TBC", desc: "Sample client practice view for Academy Stage 2 — URL To Be Confirmed.", url: "TBC", isTbc: true },
           { title: "Live 15-Question Client Intake Form (Example Link)", tag: "Intake Form", desc: "Logged production 3-section, 15-question ConvertsBetter New Client Intake Form.", url: "https://onboarding.convertsbetterhq.com/intake/61MxLWlA93EBz0e5TUFFumqT" },
           { title: "Diamond (Calendar & Client SMS/Email Threads)", tag: "Comms", desc: "Sales & On-boarder calendar plus warm client SMS and email threads.", url: "https://diamond.convertsbetterhq.com/" },
           { title: "Engine (Billing, Contracts, A2P, Hosting & Leads)", tag: "Backend", desc: "Core client spine: contracts, cards, A2P texting status, live leads & [CB-SYNC] notes.", url: "https://engine.convertsbetter.com/" },
@@ -403,8 +404,10 @@
                     <div class="lc-foot">
                       <span class="lc-url" title="${it.url}">${it.url}</span>
                       <div class="lc-actions">
-                        <button class="btn-copy" onclick="copyVal('${safeUrl}', this)">Copy</button>
-                        ${!it.isEmail ? `<a class="btn-open" href="${openHref}" target="_blank">Open ↗</a>` : ""}
+                        ${it.isTbc ? `<span style="font-size:11.5px;font-weight:800;color:#fbbf24;padding:4px 9px;border:1px dashed rgba(245,158,11,0.5);border-radius:7px;">TBC</span>` : `
+                          <button class="btn-copy" onclick="copyVal('${safeUrl}', this)">Copy</button>
+                          ${!it.isEmail ? `<a class="btn-open" href="${openHref}" target="_blank">Open ↗</a>` : ""}
+                        `}
                         ${it.isCustom ? `<button class="btn-del" onclick="deleteCustom('${it.id}')">✕</button>` : ""}
                       </div>
                     </div>
